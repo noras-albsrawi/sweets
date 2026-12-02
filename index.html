@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لافانيلا | متجر الحلويات والمعجنات والكيك الفاخر - lavanilla-patisserie.com</title>
+
+    <!-- خطوط Cairo و Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F3E9',
+                            200: '#EFE5D1',
+                            300: '#E2D0B1',
+                        },
+                        chocolate: {
+                            700: '#5C3A28',
+                            800: '#462A1C',
+                            900: '#2E1A11',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                            600: '#A67C19',
+                        },
+                        pastel: {
+                            pink: '#F7E1E3',
+                            rose: '#E8B4B8',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(46, 26, 17, 0.08)',
+                        'card': '0 4px 20px -2px rgba(46, 26, 17, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C3A28;
+        }
+
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.65s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cake-option-input:checked + .cake-option-label {
+            border-color: #C59B27;
+            background-color: #F8F3E9;
+            box-shadow: 0 4px 12px rgba(197, 155, 39, 0.16);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-chocolate-900 font-sans antialiased selection:bg-gold-400 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== شريط التنقل العلوي ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-cream-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- الشعار وهوية النطاق -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-chocolate-800 to-chocolate-900 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-chocolate-900 block leading-none">لافانيلا</span>
+                        <span class="text-[11px] font-medium text-gold-600 tracking-wider">lavanilla-patisserie.com</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#home" class="text-chocolate-800 hover:text-gold-600 font-semibold transition-colors text-sm">الرئيسية</a>
+                    <a href="#menu" class="text-chocolate-800 hover:text-gold-600 font-semibold transition-colors text-sm">قائمة الحلويات</a>
+                    <a href="#custom-cake" class="text-chocolate-800 hover:text-gold-600 font-semibold transition-colors text-sm flex items-center gap-1.5">
+                        <span>صمم كيكتك</span>
+                        <span class="bg-pastel-pink text-chocolate-800 text-[10px] px-2 py-0.5 rounded-full font-bold">خاص</span>
+                    </a>
+                    <a href="#why-us" class="text-chocolate-800 hover:text-gold-600 font-semibold transition-colors text-sm">لماذا لافانيلا</a>
+                    <a href="#contact" class="text-chocolate-800 hover:text-gold-600 font-semibold transition-colors text-sm">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار السلة والقائمة -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative p-3 rounded-2xl bg-cream-100 hover:bg-cream-200 text-chocolate-900 transition-all duration-200 group" aria-label="سلة التسوق">
+                        <i class="fa-solid fa-bag-shopping text-lg group-hover:scale-110 transition-transform"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-gold-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm transition-transform">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-2xl bg-cream-100 text-chocolate-900 hover:bg-cream-200 transition-colors" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-chocolate-900 font-semibold hover:bg-cream-100">الرئيسية</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-chocolate-900 font-semibold hover:bg-cream-100">قائمة الحلويات</a>
+            <a href="#custom-cake" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-chocolate-900 font-semibold hover:bg-cream-100 flex justify-between items-center">
+                <span>صمم كيكتك الخاصة</span>
+                <span class="bg-pastel-pink text-chocolate-800 text-xs px-2.5 py-0.5 rounded-full font-bold">خاص</span>
+            </a>
+            <a href="#why-us" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-chocolate-900 font-semibold hover:bg-cream-100">لماذا لافانيلا</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-chocolate-900 font-semibold hover:bg-cream-100">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ==================== الواجهة الرئيسية (Hero) ==================== -->
+    <section id="home" class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+        <div class="absolute top-20 right-0 w-72 h-72 bg-pastel-pink/45 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 left-0 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-6 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-100 border border-cream-200 text-chocolate-800 text-xs sm:text-sm font-semibold shadow-2xs">
+                        <i class="fa-solid fa-sparkles text-gold-500"></i>
+                        <span>مخبز ومحل حلويات فاخر في الحلة • حي المهندسين</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-chocolate-900 leading-[1.2]">
+                        حيث يلتقي <span class="text-transparent bg-clip-text bg-gradient-to-l from-gold-600 to-chocolate-700">الفن الفرنسي</span> بأصالة المذاق الشرقي
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-chocolate-700/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        في <strong>لافانيلا (La Vanilla)</strong> نحضّر يومياً أشهى كيك المناسبات، المعجنات الفرنسية الهشة، الحلويات الشرقية، والحلويات الغربية بأجود المكونات الطازجة.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-chocolate-900 hover:bg-chocolate-800 text-cream-50 font-bold text-base shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group">
+                            <span>تصفح القائمة</span>
+                            <i class="fa-solid fa-arrow-left text-gold-400 group-hover:-translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#custom-cake" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-chocolate-900 border border-cream-300 font-bold text-base transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cake-candles text-gold-600"></i>
+                            <span>صمّم كيكتك الآن</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-chocolate-900">+45</p>
+                            <p class="text-xs text-chocolate-700 font-medium">صنف يومي</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-gold-600">4.9</p>
+                            <p class="text-xs text-chocolate-700 font-medium">تقييم الزبائن</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-chocolate-900">100%</p>
+                            <p class="text-xs text-chocolate-700 font-medium">تحضير طازج</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white bg-cream-100 aspect-[4/3] sm:aspect-[5/4]">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
+                             onerror="this.src='https://placehold.co/800x650/462A1C/F8F3E9?text=La+Vanilla+Bakery'"
+                             alt="كيك شوكولاتة وحلويات لافانيلا"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+
+                    <div class="absolute -bottom-6 right-4 sm:right-8 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-soft border border-cream-200 flex items-center gap-4 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-pastel-pink/60 flex items-center justify-center text-chocolate-900 text-xl shrink-0">
+                            <i class="fa-solid fa-crown text-gold-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gold-600 font-bold">إصدار لافانيلا المميز</p>
+                            <p class="text-sm font-extrabold text-chocolate-900">كيكة الفستق والورد الدمشقي</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قائمة المنتجات التفاعلية ==================== -->
+    <section id="menu" class="py-20 bg-cream-100/60 border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-gold-600 font-bold text-sm tracking-wider uppercase">قائمة المتجر</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-chocolate-900 mt-2 mb-4">تشكيلة الكيك والمعجنات والحلويات</h2>
+                <p class="text-chocolate-700 text-sm sm:text-base">اختر القسم المطلوب وأضف أصنافك المفضلة مباشرة إلى سلة التسوق.</p>
+            </div>
+
+            <!-- فلاتر الأقسام المطلوبة -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12 reveal" id="filter-buttons">
+                <button onclick="filterProducts('all')" data-category="all" class="filter-btn active px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-chocolate-900 text-white shadow-md">
+                    الكل
+                </button>
+                <button onclick="filterProducts('cakes')" data-category="cakes" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-white text-chocolate-800 hover:bg-cream-200 border border-cream-200">
+                    كيك المناسبات
+                </button>
+                <button onclick="filterProducts('oriental')" data-category="oriental" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-white text-chocolate-800 hover:bg-cream-200 border border-cream-200">
+                    الحلويات الشرقية
+                </button>
+                <button onclick="filterProducts('pastries')" data-category="pastries" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-white text-chocolate-800 hover:bg-cream-200 border border-cream-200">
+                    المعجنات
+                </button>
+                <button onclick="filterProducts('western')" data-category="western" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-white text-chocolate-800 hover:bg-cream-200 border border-cream-200">
+                    الحلويات الغربية
+                </button>
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ==================== مصمم الكيك المخصص ==================== -->
+    <section id="custom-cake" class="py-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] shadow-soft border border-cream-200 overflow-hidden reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+
+                    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-8">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-pastel-pink/70 text-chocolate-900 text-xs font-bold mb-2">تصميم حسب الطلب</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-chocolate-900">صمّم كيكتك الخاصة</h2>
+                            <p class="text-chocolate-700 text-sm mt-1">حدد الحجم، النكهة، الحشوة، وعبارة التهنئة مع حساب السعر فوراً.</p>
+                        </div>
+
+                        <!-- 1. الحجم -->
+                        <div>
+                            <label class="block text-sm font-bold text-chocolate-900 mb-3">1. اختر حجم الكيكة:</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <input type="radio" name="cakeSize" id="size-small" value="25" data-label="صغير (6-8 أشخاص)" class="hidden cake-option-input" checked onchange="calculateCustomCake()">
+                                    <label for="size-small" class="cake-option-label block p-3.5 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="block font-extrabold text-chocolate-900 text-sm">صغير</span>
+                                        <span class="block text-xs text-chocolate-700 mt-0.5">6-8 أشخاص</span>
+                                        <span class="block text-xs font-bold text-gold-600 mt-1">25,000 د.ع</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="cakeSize" id="size-medium" value="40" data-label="وسط (12-15 شخص)" class="hidden cake-option-input" onchange="calculateCustomCake()">
+                                    <label for="size-medium" class="cake-option-label block p-3.5 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="block font-extrabold text-chocolate-900 text-sm">وسط</span>
+                                        <span class="block text-xs text-chocolate-700 mt-0.5">12-15 شخص</span>
+                                        <span class="block text-xs font-bold text-gold-600 mt-1">40,000 د.ع</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="cakeSize" id="size-large" value="60" data-label="كبير (20-25 شخص)" class="hidden cake-option-input" onchange="calculateCustomCake()">
+                                    <label for="size-large" class="cake-option-label block p-3.5 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="block font-extrabold text-chocolate-900 text-sm">كبير</span>
+                                        <span class="block text-xs text-chocolate-700 mt-0.5">20-25 شخص</span>
+                                        <span class="block text-xs font-bold text-gold-600 mt-1">60,000 د.ع</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. النكهة -->
+                        <div>
+                            <label class="block text-sm font-bold text-chocolate-900 mb-3">2. نكهة الكيك:</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div>
+                                    <input type="radio" name="cakeFlavor" id="flv-choco" value="0" data-label="شوكولاتة بلجيكية" class="hidden cake-option-input" checked onchange="calculateCustomCake()">
+                                    <label for="flv-choco" class="cake-option-label flex flex-col items-center p-3 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="w-6 h-6 rounded-full bg-chocolate-800 mb-1.5"></span>
+                                        <span class="text-xs font-bold text-chocolate-900">شوكولاتة</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="cakeFlavor" id="flv-vanilla" value="0" data-label="فانيلا طبيعية" class="hidden cake-option-input" onchange="calculateCustomCake()">
+                                    <label for="flv-vanilla" class="cake-option-label flex flex-col items-center p-3 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="w-6 h-6 rounded-full bg-cream-200 border border-cream-300 mb-1.5"></span>
+                                        <span class="text-xs font-bold text-chocolate-900">فانيلا</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="cakeFlavor" id="flv-redvelvet" value="5" data-label="ريد فيلفيت" class="hidden cake-option-input" onchange="calculateCustomCake()">
+                                    <label for="flv-redvelvet" class="cake-option-label flex flex-col items-center p-3 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="w-6 h-6 rounded-full bg-red-800 mb-1.5"></span>
+                                        <span class="text-xs font-bold text-chocolate-900">ريد فيلفيت</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" name="cakeFlavor" id="flv-pistachio" value="8" data-label="فستق حلبي" class="hidden cake-option-input" onchange="calculateCustomCake()">
+                                    <label for="flv-pistachio" class="cake-option-label flex flex-col items-center p-3 rounded-2xl border-2 border-cream-200 cursor-pointer transition-all text-center">
+                                        <span class="w-6 h-6 rounded-full bg-emerald-600 mb-1.5"></span>
+                                        <span class="text-xs font-bold text-chocolate-900">فستق (+8k)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. الحشوة وعبارة التهنئة -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cakeFilling" class="block text-sm font-bold text-chocolate-900 mb-2">3. الحشوة الداخلية:</label>
+                                <select id="cakeFilling" onchange="calculateCustomCake()" class="w-full p-3.5 rounded-2xl bg-cream-50 border border-cream-300 text-chocolate-900 text-sm font-semibold focus:outline-none focus:border-gold-500">
+                                    <option value="0" data-label="كريمة الفانيلا والجبن">كريمة الفانيلا والجبن (مشمول)</option>
+                                    <option value="5" data-label="غناش الشوكولاتة">غناش الشوكولاتة (+5,000 د.ع)</option>
+                                    <option value="6" data-label="توت وفواكه موسمية">توت وفواكه موسمية (+6,000 د.ع)</option>
+                                    <option value="6" data-label="كراميل وبندق محمص">كراميل وبندق محمص (+6,000 د.ع)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="cakeMessage" class="block text-sm font-bold text-chocolate-900 mb-2">4. عبارة التهنئة:</label>
+                                <input type="text" id="cakeMessage" maxlength="35" oninput="updatePreviewMessage()" placeholder="مثال: ألف مبروك التخرج" class="w-full p-3.5 rounded-2xl bg-cream-50 border border-cream-300 text-chocolate-900 text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-chocolate-700 font-semibold block">السعر الإجمالي للكيكة:</span>
+                                <span id="custom-cake-price" class="text-3xl font-extrabold text-chocolate-900">25,000 <span class="text-base font-bold text-gold-600">د.ع</span></span>
+                            </div>
+                            <button onclick="addCustomCakeToCart()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف الكيكة إلى السلة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- معاينة حية -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-chocolate-900 via-chocolate-800 to-chocolate-900 p-8 sm:p-12 text-cream-50 flex flex-col justify-between relative">
+                        <div class="relative z-10">
+                            <span class="text-gold-400 text-xs font-bold tracking-wider uppercase">معاينة مباشرة</span>
+                            <h3 class="text-xl font-bold mt-1">تفاصيل كيكتك المختارة</h3>
+                        </div>
+
+                        <div class="my-8 relative z-10 flex flex-col items-center justify-center">
+                            <div class="w-56 h-56 rounded-full bg-white/5 border border-gold-400/30 flex flex-col items-center justify-center p-6 text-center shadow-2xl backdrop-blur-sm">
+                                <i class="fa-solid fa-cake-candles text-5xl text-gold-400 mb-3"></i>
+                                <p id="preview-message-display" class="text-sm font-bold text-cream-100 italic min-h-[20px]">"عبارتك ستظهر هنا"</p>
+                                <span class="mt-2 text-[11px] px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-400/30" id="preview-summary-badge">
+                                    صغير • شوكولاتة
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 bg-white/10 rounded-2xl p-4 backdrop-blur-sm border border-white/10 space-y-2 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-cream-200">الحجم:</span>
+                                <span id="summary-size" class="font-bold text-white">صغير (6-8 أشخاص)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream-200">النكهة:</span>
+                                <span id="summary-flavor" class="font-bold text-white">شوكولاتة بلجيكية</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-cream-200">الحشوة:</span>
+                                <span id="summary-filling" class="font-bold text-white">كريمة الفانيلا والجبن</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم لماذا لافانيلا ونموذج التواصل ==================== -->
+    <section id="why-us" class="py-20 bg-cream-100/70 border-t border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+            <div class="reveal">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold-600 font-bold text-sm">جودة لا تضاهى</span>
+                    <h2 class="text-3xl font-extrabold text-chocolate-900 mt-1">لماذا لافانيلا؟</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-3xl border border-cream-200 shadow-card space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-cream-100 text-gold-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-wheat-awn"></i>
+                        </div>
+                        <h3 class="font-extrabold text-chocolate-900 text-base">مخبوزات طازجة كل صباح</h3>
+                        <p class="text-xs text-chocolate-700 leading-relaxed">نحضر الكيك والمعجنات والحلويات يومياً باستخدام زبدة طبيعية ومكونات منتقاة بعناية.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-cream-200 shadow-card space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-cream-100 text-gold-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="font-extrabold text-chocolate-900 text-base">تخصيص كامل للمناسبات</h3>
+                        <p class="text-xs text-chocolate-700 leading-relaxed">ننفذ طلبات أعياد الميلاد، التخرج، والجمعات العائلية حسب ذوقك وعباراتك الخاصة.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-cream-200 shadow-card space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-cream-100 text-gold-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="font-extrabold text-chocolate-900 text-base">توصيل سريع داخل الحلة</h3>
+                        <p class="text-xs text-chocolate-700 leading-relaxed">توصيل منظم من فرعنا في حي المهندسين إلى مختلف مناطق الحلة مع الحفاظ على الشكل والطعم.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-cream-200 shadow-card space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-cream-100 text-gold-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <h3 class="font-extrabold text-chocolate-900 text-base">علب ضيافة وهدايا أنيقة</h3>
+                        <p class="text-xs text-chocolate-700 leading-relaxed">تغليف متقن بألوان دافئة ولمسات ذهبية يجعل كل طلب مناسباً للإهداء والضيافة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج التواصل المباشر -->
+            <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 border border-cream-200 shadow-soft reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-cream-100 text-gold-600 text-xs font-bold">تواصل مع المخبز</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-chocolate-900">احجز طلباً خاصاً أو راسلنا</h3>
+                        <p class="text-sm text-chocolate-700 leading-relaxed">هل تخطط لمناسبة كبيرة أو ترغب بالاستفسار عن توفر صنف معين؟ أرسل رسالتك وسيتواصل معك فريق لافانيلا.</p>
+                    </div>
+                    <form onsubmit="submitContactForm(event)" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="contact-name" required placeholder="الاسم الكامل" class="p-3.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-gold-500">
+                        <input type="tel" id="contact-phone" required placeholder="رقم الهاتف (مثال: 07801234567)" dir="ltr" class="p-3.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm text-right focus:outline-none focus:border-gold-500">
+                        <textarea id="contact-message" rows="3" required placeholder="اكتب رسالتك أو تفاصيل طلبك..." class="sm:col-span-2 p-3.5 rounded-2xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                        <div class="sm:col-span-2 flex justify-end">
+                            <button type="submit" class="px-8 py-3.5 rounded-2xl bg-chocolate-900 hover:bg-chocolate-800 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-gold-400"></i>
+                                <span>إرسال الرسالة</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== تذييل الصفحة الواقعي ==================== -->
+    <footer id="contact" class="bg-chocolate-900 text-cream-100 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-chocolate-700">
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center text-chocolate-900">
+                            <i class="fa-solid fa-crown text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-extrabold text-white block leading-none">لافانيلا</span>
+                            <span class="text-[11px] text-gold-400">lavanilla-patisserie.com</span>
+                        </div>
+                    </div>
+                    <p class="text-cream-200/80 text-sm leading-relaxed">
+                        مخبز ومحل حلويات وكيك فاخر يقدم أفضل المعجنات والحلويات الشرقية والغربية يومياً بطابع عصري وأنيق.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">أقسام الموقع</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-200/80">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a></li>
+                        <li><a href="#menu" class="hover:text-gold-400 transition-colors">قائمة الحلويات</a></li>
+                        <li><a href="#custom-cake" class="hover:text-gold-400 transition-colors">صمم كيكتك الخاصة</a></li>
+                        <li><a href="#why-us" class="hover:text-gold-400 transition-colors">لماذا لافانيلا</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">ساعات العمل</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-200/80">
+                        <li class="flex justify-between">
+                            <span>السبت - الخميس:</span>
+                            <span class="text-gold-400 font-semibold">8:30 ص - 11:30 م</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>الجمعة:</span>
+                            <span class="text-gold-400 font-semibold">1:00 م - 12:00 ص</span>
+                        </li>
+                        <li class="pt-2 text-xs text-cream-300">
+                            <i class="fa-solid fa-clock text-gold-400 ml-1"></i> تحضير الكيك المخصص يتطلب حجزاً مسبقاً بـ 24 ساعة
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">العنوان والتواصل</h4>
+                    <ul class="space-y-3 text-sm text-cream-200/80">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                            <span>الحلة - حي المهندسين، الشارع الرئيسي</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <span dir="ltr">+964 780 555 0194</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-globe text-gold-400"></i>
+                            <span>orders@lavanilla-patisserie.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-xs text-cream-200/60">
+                <p>© 2026 لافانيلا (La Vanilla) — lavanilla-patisserie.com. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== سلة التسوق الجانبية ==================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-chocolate-900/50 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full sm:w-[420px] bg-cream-50 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+
+        <div class="p-6 bg-white border-b border-cream-200 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cream-100 flex items-center justify-center text-chocolate-900">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-lg text-chocolate-900">سلة التسوق</h3>
+                    <p class="text-xs text-chocolate-700" id="cart-items-count-text">0 منتجات في السلة</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-cream-200 text-chocolate-900 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cart-body"></div>
+
+        <div id="cart-footer" class="p-6 bg-white border-t border-cream-200 space-y-4 hidden">
+            <div class="flex gap-2">
+                <input type="text" id="promo-input" placeholder="كود الخصم (جرب: SWEET20)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-xs font-semibold focus:outline-none focus:border-gold-500">
+                <button onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-chocolate-800 hover:bg-chocolate-900 text-white text-xs font-bold transition-colors">تطبيق</button>
+            </div>
+
+            <div class="space-y-2 text-sm border-t border-cream-100 pt-3">
+                <div class="flex justify-between text-chocolate-700">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cart-subtotal" class="font-bold">0 د.ع</span>
+                </div>
+                <div id="discount-row" class="flex justify-between text-emerald-600 hidden">
+                    <span>خصم (SWEET20 - 20%):</span>
+                    <span id="cart-discount" class="font-bold">-0 د.ع</span>
+                </div>
+                <div class="flex justify-between text-chocolate-700">
+                    <span>التوصيل داخل الحلة:</span>
+                    <span id="cart-delivery" class="font-bold">3,000 د.ع</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-chocolate-900 pt-2 border-t border-cream-200">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total" class="text-gold-600 text-lg">0 د.ع</span>
+                </div>
+            </div>
+
+            <button onclick="showCheckoutForm()" id="checkout-btn" class="w-full py-4 rounded-2xl bg-gold-500 hover:bg-gold-600 text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                <span>إتمام الطلب</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- ==================== نافذة تأكيد الطلب ==================== -->
+    <div id="order-confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-chocolate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-[2rem] max-w-md w-full p-7 sm:p-8 text-center shadow-2xl border border-cream-200 space-y-5">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-1.5">
+                <h3 class="text-2xl font-extrabold text-chocolate-900">تم تأكيد طلبك بنجاح</h3>
+                <p class="text-xs text-chocolate-700">شكراً لاختيارك متجر لافانيلا في الحلة — حي المهندسين</p>
+            </div>
+            <div id="order-summary-box" class="bg-cream-50 rounded-2xl p-4 text-right text-xs space-y-2 border border-cream-200"></div>
+            <button onclick="closeOrderModal()" class="w-full py-3.5 rounded-2xl bg-chocolate-900 hover:bg-chocolate-800 text-white font-bold text-sm transition-colors">
+                العودة إلى المتجر
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== حاوية الإشعارات ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <script>
+        const STORAGE_KEY = 'lavanilla_store_cart_v2';
+
+        const products = [
+            {
+                id: 1,
+                name: "كيكة الفستق والورد الدمشقي",
+                category: "cakes",
+                categoryName: "كيك المناسبات",
+                price: 35,
+                rating: 4.9,
+                desc: "طبقات كيك هشة بنكهة الفستق الحلبي المحمص مع كريمة ناعمة بلمسة ورد لطيفة.",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80",
+                badge: "الأكثر طلباً"
+            },
+            {
+                id: 2,
+                name: "بوكس بقلاوة ملكية مشكلة",
+                category: "oriental",
+                categoryName: "الحلويات الشرقية",
+                price: 28,
+                rating: 5.0,
+                desc: "تشكيلة بقلاوة مقرمشة محشوة بالفستق والجوز مع قطر خفيف متوازن.",
+                image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&q=80",
+                badge: "شرقي أصيل"
+            },
+            {
+                id: 3,
+                name: "كرواسون فرنسي بالزبدة واللوز",
+                category: "pastries",
+                categoryName: "المعجنات",
+                price: 7,
+                rating: 4.9,
+                desc: "معجنات فرنسية متعددة الطبقات محشوة بكريمة اللوز ومخبوزة طازجة صباحاً.",
+                image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80",
+                badge: "طازج"
+            },
+            {
+                id: 4,
+                name: "تارت التوت البري والفانيلا",
+                category: "western",
+                categoryName: "الحلويات الغربية",
+                price: 22,
+                rating: 4.8,
+                desc: "قاعدة بسكويت زبدي مقرمشة مع كريمة الفانيلا وتوت طازج بنكهة غربية راقية.",
+                image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=600&q=80",
+                badge: "مميز"
+            },
+            {
+                id: 5,
+                name: "كيكة الشوكولاتة البلجيكية الغنية",
+                category: "cakes",
+                categoryName: "كيك المناسبات",
+                price: 38,
+                rating: 4.9,
+                desc: "كيك شوكولاتة داكنة بطبقات غناش ناعمة تناسب أعياد الميلاد والمناسبات الخاصة.",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 6,
+                name: "كنافة ناعمة بالكريمة والفستق",
+                category: "oriental",
+                categoryName: "الحلويات الشرقية",
+                price: 18,
+                rating: 4.8,
+                desc: "كنافة ذهبية محضرة بعناية مع حشوة كريمة غنية ورشة فستق مطحون.",
+                image: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 7,
+                name: "رول القرفة بالبيكان والكريمة",
+                category: "pastries",
+                categoryName: "المعجنات",
+                price: 8,
+                rating: 4.9,
+                desc: "عجينة طرية بنكهة القرفة مع صوص كريمي ناعم وقطع جوز البيكان المحمص.",
+                image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 8,
+                name: "إكلير الكراميل والبندق",
+                category: "western",
+                categoryName: "الحلويات الغربية",
+                price: 10,
+                rating: 4.7,
+                desc: "عجينة شو فرنسية خفيفة محشوة بكريمة البندق ومغطاة بطبقة كراميل لامعة.",
+                image: "https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            }
+        ];
+
+        // الأسعار مخزنة بالآلاف لتسهيل الحساب وعرضها كـ "XX,000 د.ع"
+        let cart = [];
+        let discountApplied = false;
+        let isCheckoutView = false;
+
+        function formatIQD(thousandValue) {
+            return `${(thousandValue * 1000).toLocaleString('en-US')} د.ع`;
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, discountApplied }));
+            } catch (e) {
+                console.warn('تعذر حفظ السلة:', e);
+            }
+        }
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (Array.isArray(data.cart)) cart = data.cart;
+                discountApplied = Boolean(data.discountApplied);
+            } catch (e) {
+                console.warn('تعذر استرجاع السلة:', e);
+            }
+        }
+
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const items = category === 'all' ? products : products.filter(p => p.category === category);
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-soft border border-cream-200 transition-all duration-300 flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden bg-cream-100">
+                        <img src="${product.image}"
+                             onerror="this.src='https://placehold.co/600x450/EFE5D1/462A1C?text=${encodeURIComponent(product.name)}'"
+                             alt="${product.name}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        ${product.badge ? `<span class="absolute top-3 right-3 bg-chocolate-900/90 text-gold-400 text-[11px] font-bold px-3 py-1 rounded-full">${product.badge}</span>` : ''}
+                        <div class="absolute bottom-3 left-3 bg-white/95 px-2.5 py-1 rounded-xl flex items-center gap-1 text-xs font-bold text-chocolate-900">
+                            <i class="fa-solid fa-star text-gold-500 text-[11px]"></i>
+                            <span>${product.rating}</span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="text-[11px] font-bold text-gold-600">${product.categoryName}</span>
+                            <h3 class="font-extrabold text-chocolate-900 text-base mt-0.5 line-clamp-1">${product.name}</h3>
+                            <p class="text-chocolate-700/80 text-xs mt-1.5 leading-relaxed line-clamp-2">${product.desc}</p>
+                        </div>
+                        <div class="pt-3 border-t border-cream-100 flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-chocolate-900">${formatIQD(product.price)}</span>
+                            <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-chocolate-900 text-chocolate-900 hover:text-white font-bold text-xs transition-all duration-200 flex items-center gap-1.5 active:scale-95">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-chocolate-900 text-white shadow-md';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-white text-chocolate-800 hover:bg-cream-200 border border-cream-200';
+                }
+            });
+            renderProducts(category);
+        }
+
+        function calculateCustomCake() {
+            const sizeInput = document.querySelector('input[name="cakeSize"]:checked');
+            const flavorInput = document.querySelector('input[name="cakeFlavor"]:checked');
+            const fillingSelect = document.getElementById('cakeFilling');
+            const fillingOption = fillingSelect.options[fillingSelect.selectedIndex];
+
+            const total = parseInt(sizeInput.value, 10) + parseInt(flavorInput.value, 10) + parseInt(fillingOption.value, 10);
+
+            document.getElementById('custom-cake-price').innerHTML = `${(total * 1000).toLocaleString('en-US')} <span class="text-base font-bold text-gold-600">د.ع</span>`;
+            document.getElementById('summary-size').textContent = sizeInput.dataset.label;
+            document.getElementById('summary-flavor').textContent = flavorInput.dataset.label;
+            document.getElementById('summary-filling').textContent = fillingOption.dataset.label;
+            document.getElementById('preview-summary-badge').textContent = `${sizeInput.dataset.label.split(' ')[0]} • ${flavorInput.dataset.label.split(' ')[0]}`;
+
+            return {
+                total,
+                sizeLabel: sizeInput.dataset.label,
+                flavorLabel: flavorInput.dataset.label,
+                fillingLabel: fillingOption.dataset.label
+            };
+        }
+
+        function updatePreviewMessage() {
+            const msg = document.getElementById('cakeMessage').value.trim();
+            document.getElementById('preview-message-display').textContent = msg ? `"${msg}"` : '"عبارتك ستظهر هنا"';
+        }
+
+        function addCustomCakeToCart() {
+            const { total, sizeLabel, flavorLabel, fillingLabel } = calculateCustomCake();
+            const msg = document.getElementById('cakeMessage').value.trim();
+
+            cart.push({
+                id: 'custom-' + Date.now(),
+                name: `كيكة مخصصة (${flavorLabel.split(' ')[0]})`,
+                price: total,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=300&q=80",
+                details: `${sizeLabel.split(' ')[0]} • ${fillingLabel.split(' ')[0]}${msg ? ` • "${msg}"` : ''}`
+            });
+
+            saveCart();
+            updateCartUI();
+            showToast('تمت إضافة الكيكة المخصصة إلى السلة');
+            document.getElementById('cakeMessage').value = '';
+            updatePreviewMessage();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(i => i.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image,
+                    details: product.categoryName
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        function updateQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (code === 'SWEET20') {
+                discountApplied = true;
+                saveCart();
+                updateCartUI();
+                showToast('تم تفعيل كود الخصم SWEET20 بنسبة 20%');
+            } else {
+                showToast('كود الخصم غير صحيح، جرّب SWEET20', 'error');
+            }
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const countText = document.getElementById('cart-items-count-text');
+            const cartBody = document.getElementById('cart-body');
+            const cartFooter = document.getElementById('cart-footer');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            countText.textContent = `${totalItems} منتجات في السلة`;
+
+            if (isCheckoutView) return;
+
+            if (cart.length === 0) {
+                cartFooter.classList.add('hidden');
+                cartBody.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-20 h-20 rounded-full bg-cream-100 flex items-center justify-center text-chocolate-700/40 text-3xl">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-chocolate-900 text-base">السلة فارغة حالياً</p>
+                            <p class="text-xs text-chocolate-700 mt-1">اختر من القائمة أو صمّم كيكتك الخاصة.</p>
+                        </div>
+                        <button onclick="toggleCart()" class="px-6 py-2.5 rounded-xl bg-chocolate-900 text-white text-xs font-bold">العودة للتصفح</button>
+                    </div>
+                `;
+                return;
+            }
+
+            cartFooter.classList.remove('hidden');
+            cartBody.innerHTML = '';
+
+            let subtotal = 0;
+            cart.forEach((item, idx) => {
+                subtotal += item.price * item.quantity;
+                const row = document.createElement('div');
+                row.className = 'bg-white p-3.5 rounded-2xl border border-cream-200 flex gap-3.5 items-center';
+                row.innerHTML = `
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/EFE5D1/462A1C?text=Sweet'" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-cream-100">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-chocolate-900 text-xs sm:text-sm truncate">${item.name}</h4>
+                        <p class="text-[11px] text-chocolate-700/80 truncate mt-0.5">${item.details}</p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-extrabold text-gold-600 text-xs">${formatIQD(item.price * item.quantity)}</span>
+                            <div class="flex items-center gap-2 bg-cream-100 rounded-lg p-1">
+                                <button onclick="updateQuantity(${idx}, -1)" class="w-6 h-6 rounded-md bg-white text-chocolate-900 text-xs font-bold hover:bg-cream-200 flex items-center justify-center">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${idx}, 1)" class="w-6 h-6 rounded-md bg-white text-chocolate-900 text-xs font-bold hover:bg-cream-200 flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="removeItem(${idx})" class="text-chocolate-700/40 hover:text-red-500 p-1 transition-colors" aria-label="حذف">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                cartBody.appendChild(row);
+            });
+
+            const delivery = 3;
+            const discount = discountApplied ? Math.round(subtotal * 0.20) : 0;
+            const total = Math.max(0, subtotal - discount) + delivery;
+
+            document.getElementById('cart-subtotal').textContent = formatIQD(subtotal);
+            const discountRow = document.getElementById('discount-row');
+            if (discountApplied) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `-${formatIQD(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+            document.getElementById('cart-total').textContent = formatIQD(total);
+        }
+
+        function showCheckoutForm() {
+            isCheckoutView = true;
+            const cartBody = document.getElementById('cart-body');
+            document.getElementById('cart-footer').classList.add('hidden');
+
+            cartBody.innerHTML = `
+                <div class="space-y-4">
+                    <button onclick="backToCart()" class="text-xs font-bold text-chocolate-700 hover:text-chocolate-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>العودة إلى السلة</span>
+                    </button>
+                    <div class="bg-white p-5 rounded-2xl border border-cream-200 space-y-4">
+                        <h4 class="font-extrabold text-chocolate-900 text-base border-b border-cream-100 pb-2">معلومات التوصيل في الحلة</h4>
+                        <div>
+                            <label class="block text-xs font-bold text-chocolate-800 mb-1">الاسم الكامل *</label>
+                            <input type="text" id="cust-name" required placeholder="مثال: علي حسين" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-300 text-xs focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-chocolate-800 mb-1">رقم الهاتف *</label>
+                            <input type="tel" id="cust-phone" required placeholder="078XXXXXXXX" dir="ltr" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-300 text-xs text-right focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-chocolate-800 mb-1">العنوان (المنطقة / الشارع / أقرب نقطة دالة) *</label>
+                            <textarea id="cust-address" rows="2" required placeholder="الحلة - حي المهندسين..." class="w-full p-3 rounded-xl bg-cream-50 border border-cream-300 text-xs focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-chocolate-800 mb-1">طريقة الدفع</label>
+                            <select id="cust-payment" class="w-full p-3 rounded-xl bg-cream-50 border border-cream-300 text-xs font-semibold">
+                                <option>الدفع عند الاستلام (نقداً)</option>
+                                <option>تحويل إلكتروني / بطاقة</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="submitOrder()" class="w-full py-4 rounded-2xl bg-chocolate-900 hover:bg-chocolate-800 text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle text-gold-400"></i>
+                        <span>تأكيد الطلب</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function backToCart() {
+            isCheckoutView = false;
+            updateCartUI();
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const payment = document.getElementById('cust-payment').value;
+
+            if (!name || !phone || !address) {
+                showToast('يرجى إدخال الاسم ورقم الهاتف والعنوان', 'error');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+            const discount = discountApplied ? Math.round(subtotal * 0.20) : 0;
+            const total = Math.max(0, subtotal - discount) + 3;
+            const orderCode = 'LV-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('order-summary-box').innerHTML = `
+                <div class="flex justify-between"><span class="text-chocolate-700">رقم الطلب:</span><span class="font-extrabold text-chocolate-900">${orderCode}</span></div>
+                <div class="flex justify-between"><span class="text-chocolate-700">الزبون:</span><span class="font-bold text-chocolate-900">${name}</span></div>
+                <div class="flex justify-between"><span class="text-chocolate-700">العنوان:</span><span class="font-bold text-chocolate-900">${address}</span></div>
+                <div class="flex justify-between"><span class="text-chocolate-700">الدفع:</span><span class="font-bold text-chocolate-900">${payment}</span></div>
+                <div class="flex justify-between pt-2 border-t border-cream-200"><span class="text-chocolate-700">المبلغ النهائي:</span><span class="font-extrabold text-gold-600">${formatIQD(total)}</span></div>
+            `;
+
+            cart = [];
+            discountApplied = false;
+            isCheckoutView = false;
+            saveCart();
+            updateCartUI();
+            toggleCart();
+
+            const modal = document.getElementById('order-confirmation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-confirmation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById('contact-name');
+            const phoneEl = document.getElementById('contact-phone');
+            const msgEl = document.getElementById('contact-message');
+
+            showToast(`شكراً ${nameEl.value.trim()}، تم استلام رسالتك بنجاح`);
+            nameEl.value = '';
+            phoneEl.value = '';
+            msgEl.value = '';
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                isCheckoutView = false;
+                updateCartUI();
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                });
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-red-600' : 'bg-chocolate-900';
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-gold-400';
+
+            toast.className = `${bg} text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold transform translate-y-10 opacity-0 transition-all duration-300 pointer-events-auto border border-white/10`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-10', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function handleScrollReveal() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+            renderProducts('all');
+            calculateCustomCake();
+            updateCartUI();
+            handleScrollReveal();
+        });
+
+        window.addEventListener('scroll', handleScrollReveal, { passive: true });
+    </script>
+</body>
+</html>
